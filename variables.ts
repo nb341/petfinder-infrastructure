@@ -1,9 +1,9 @@
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-// The AWS account ID and an optional state bucket override live in the repo's root .env, not in git.
-const rootEnv = join(__dirname, '../.env');
-if (existsSync(rootEnv)) process.loadEnvFile(rootEnv);
+// The AWS account ID, image tag and an optional state bucket override live in .env, not in git.
+const envFile = join(__dirname, '.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 
 export const ENVIRONMENTS = ['dev', 'uat', 'staging', 'prod'] as const;
 export type Environment = (typeof ENVIRONMENTS)[number];
@@ -217,7 +217,7 @@ export function validateConfig(environment: string, config: EnvironmentConfig): 
   const { networking, rds, services } = config;
 
   if (!/^\d{12}$/.test(config.accountId)) {
-    errors.push('accountId must be a 12-digit AWS account ID: set INFRA_AWS_ACCOUNT_ID in the root .env');
+    errors.push('accountId must be a 12-digit AWS account ID: set INFRA_AWS_ACCOUNT_ID in .env');
   }
   if (!config.stateBucket || config.stateBucket.endsWith('-')) errors.push('stateBucket is required');
 

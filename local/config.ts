@@ -7,7 +7,7 @@ export const localConfig: EnvironmentConfig = {
   ...variables.dev,
   accountId: FLOCI_ACCOUNT_ID,
   stateBucket: `petfinder-tfstate-${FLOCI_ACCOUNT_ID}`,
-  target: { kind: 'floci', endpoint: 'http://localhost:4566' },
+  target: { kind: 'floci', endpoint: 'http://localhost:4567' },
   networking: { ...variables.dev.networking, cidr: '10.0.0.0/16' },
   rds: { ...variables.dev.rds, backupRetentionDays: 0 },
   ecs: { ...variables.dev.ecs, imageTag: variables.dev.ecs.imageTag || 'local' }
