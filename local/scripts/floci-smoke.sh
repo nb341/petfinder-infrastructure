@@ -4,7 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-FLOCI_URL=http://localhost:4566
+FLOCI_URL=http://localhost:4567
 HEALTH_URL="$FLOCI_URL/_localstack/health"
 BUCKET=petfinder-smoke
 failures=0
@@ -32,9 +32,10 @@ status=$(curl -s -o /dev/null -w '%{http_code}' "$HEALTH_URL")
 echo 'Scenario: floci is not exposed beyond this machine'
 bindings=$(docker inspect --format '{{range $p, $b := .HostConfig.PortBindings}}{{range $b}}{{$p}} {{.HostIp}}{{"\n"}}{{end}}{{end}}' "$(docker compose ps -q floci)")
 exposed=$(awk 'NF && $2 != "127.0.0.1"' <<<"$bindings")
+# PortBindings is keyed by container port: floci listens on 4566 inside, published as 4567.
 missing=$(for port in 4566 $(seq 7001 7099); do grep -q "^$port/tcp 127.0.0.1$" <<<"$bindings" || echo "$port"; done)
 if [ -z "$exposed" ] && [ -z "$missing" ]; then
-  pass 'ports 4566 and 7001-7099 are bound to 127.0.0.1 only'
+  pass 'ports 4567 and 7001-7099 are bound to 127.0.0.1 only'
 else
   [ -n "$exposed" ] && fail "bound beyond loopback: $(cut -d" " -f1 <<<"$exposed" | paste -sd, -)"
   [ -n "$missing" ] && fail "not bound to 127.0.0.1: $(paste -sd, - <<<"$missing")"

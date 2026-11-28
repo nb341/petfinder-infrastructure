@@ -70,7 +70,7 @@ describe('environment overrides', () => {
   });
 
   it('points local at floci', () => {
-    assert.deepEqual(localConfig.target, { kind: 'floci', endpoint: 'http://localhost:4566' });
+    assert.deepEqual(localConfig.target, { kind: 'floci', endpoint: 'http://localhost:4567' });
     assert.equal(localConfig.accountId, '000000000000');
   });
 });

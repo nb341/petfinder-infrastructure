@@ -32,7 +32,6 @@
     "synth:registry": "INFRA_ENV=dev cdktn synth",
     "diff:registry": "./scripts/require-tofu.sh && INFRA_ENV=dev cdktn diff registry",
     "deploy:registry": "./scripts/require-tofu.sh && INFRA_ENV=dev cdktn deploy registry",
-    "push:images": "./scripts/push-images.sh",
     "deploy:registry:local": "./scripts/require-tofu.sh && INFRA_ENV=local cdktn deploy local-registry --auto-approve",
     "destroy:registry:local": "./scripts/require-tofu.sh && INFRA_ENV=local cdktn destroy local-registry --auto-approve"
   },
